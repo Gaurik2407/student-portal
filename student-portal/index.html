@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Dashboard</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>UniPortal</h2>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" onclick="switchTab('profile')">
+                    <i class="fa-solid fa-id-card"></i> <span>Profile</span>
+                </li>
+                <li onclick="switchTab('attendance')">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Attendance</span>
+                </li>
+                <li onclick="switchTab('results')">
+                    <i class="fa-solid fa-square-poll-vertical"></i> <span>Results</span>
+                </li>
+            </ul>
+
+            <div class="user-mini-profile">
+                <div class="mini-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="mini-info">
+                    <p id="miniName">Guest Student</p>
+                    <small>Logged In</small>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Mobile Toggle -->
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- SECTION: PROFILE -->
+            <section id="profile" class="tab-content active">
+                <header class="section-header">
+                    <h1>My Profile</h1>
+                    <p>Manage your personal and academic details.</p>
+                </header>
+
+                <div class="content-grid">
+                    <!-- Edit Form -->
+                    <div class="card form-card">
+                        <h3><i class="fa-solid fa-pen-to-square"></i> Edit Details</h3>
+                        <form id="studentForm">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label><i class="fa-solid fa-user"></i> Full Name</label>
+                                    <input type="text" id="name" placeholder="Ex: Gauri Sharma" required>
+                                </div>
+                                <div class="input-group">
+                                    <label><i class="fa-solid fa-cake-candles"></i> Birthdate</label>
+                                    <input type="date" id="dob" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label><i class="fa-solid fa-layer-group"></i> Class</label>
+                                    <select id="classYear" required>
+                                        <option value="FY">First Year (FY)</option>
+                                        <option value="SY">Second Year (SY)</option>
+                                        <option value="TY">Third Year (TY)</option>
+                                        <option value="Final">Final Year</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label><i class="fa-solid fa-list-ol"></i> Semester</label>
+                                    <select id="semester">
+                                        <option value="Sem 1">Sem 1</option>
+                                        <option value="Sem 2">Sem 2</option>
+                                        <option value="Sem 3">Sem 3</option>
+                                        <option value="Sem 4">Sem 4</option>
+                                        <option value="Sem 5">Sem 5</option>
+                                        <option value="Sem 6">Sem 6</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label><i class="fa-solid fa-droplet"></i> Blood Group</label>
+                                    <select id="bloodGroup">
+                                        <option value="Unknown">Select</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="AB+">AB+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-book-open"></i> Course</label>
+                                <select id="course" required>
+                                    <option value="Science">Science</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Management">Management</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-house"></i> Residency</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="residency" value="Day Scholar" checked>
+                                        <span>Day Scholar</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="residency" value="Hostel">
+                                        <span>Hostel</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="primary-btn">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <!-- Display Card -->
+                    <div class="card profile-summary-card">
+                        <div class="avatar-large"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h2 id="displayName">Guest Student</h2>
+                        <p id="displayCourse" class="subtitle">Course Not Set</p>
+
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span>Class</span>
+                                <strong id="displayClass">--</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>DOB</span>
+                                <strong id="displayDob">--</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Blood Group</span>
+                                <strong id="displayBlood">--</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Residency</span>
+                                <strong id="displayResidency">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: ATTENDANCE -->
+            <section id="attendance" class="tab-content">
+                <header class="section-header">
+                    <h1>Attendance Tracker</h1>
+                    <p>University requires minimum 75% attendance.</p>
+                </header>
+
+                <div class="card attendance-card">
+                    <div class="input-group">
+                        <label>Update Attendance (%)</label>
+                        <input type="number" id="attendanceInput" placeholder="Enter percentage (0-100)" min="0"
+                            max="100">
+                        <button onclick="saveAttendance()" class="secondary-btn">Update</button>
+                    </div>
+
+                    <div class="attendance-display">
+                        <div class="circle-chart" id="attendanceCircle">
+                            <span id="attendanceVal">0%</span>
+                        </div>
+                        <p id="attendanceMsg">Please update your attendance.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: RESULTS -->
+            <section id="results" class="tab-content">
+                <header class="section-header">
+                    <h1>Academic Results</h1>
+                    <p>Semester Performance Overview</p>
+                </header>
+
+                <div class="card results-card">
+                    <div class="input-group">
+                        <label>Latest SGPA / Percentage</label>
+                        <input type="number" id="resultInput" placeholder="Enter CGPA or %" step="0.01">
+                        <button onclick="saveResult()" class="secondary-btn">Update Result</button>
+                    </div>
+
+                    <div class="grade-display">
+                        <h3>Current Grade</h3>
+                        <div class="grade-badge" id="gradeBadge">-</div>
+                        <p id="resultVal">No academic data yet.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
