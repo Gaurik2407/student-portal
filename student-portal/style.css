@@ -251,6 +251,71 @@ select:focus {
     color: #5c4b9b;
 }
 
+/* Sidebar Actions */
+.sidebar-actions {
+    padding: 0 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: #f0f0f0;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.icon-btn:hover {
+    background: var(--card-lavender);
+    color: #5c4b9b;
+}
+
+.icon-btn.danger:hover {
+    background: var(--alert-peach);
+    color: #d9534f;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-blue: #1a1a2e;
+    --card-lavender: #2d2d44;
+    /* Darker card bg */
+    --highlight-mint: #16213e;
+    --alert-peach: #3a1c1c;
+
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --white: #252538;
+    /* Main card bg */
+
+    --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #1a1a2e;
+    border-color: #333;
+    color: #fff;
+}
+
+body.dark-mode .styled-table tbody tr:nth-of-type(even) {
+    background-color: #2d2d44;
+}
+
+body.dark-mode .styled-table tbody tr {
+    border-bottom: 1px solid #333;
+}
+
 .info-list {
     margin-top: 25px;
     text-align: left;

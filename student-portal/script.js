@@ -1,14 +1,20 @@
 // Initial State
 const defaultState = {
-    name: "Guest Student",
-    dob: "",
-    classYear: "FY",
-    semester: "Sem 1",
-    bloodGroup: "Unknown",
-    course: "Not Set",
-    residency: "Day Scholar",
-    attendance: 0,
-    result: 0
+    name: "Gauri Sharma",
+    dob: "2002-05-15",
+    classYear: "TY",
+    semester: "Sem 5",
+    bloodGroup: "B+",
+    course: "Computer Science",
+    residency: "Hostel",
+    subjectAttendance: [
+        { subject: "Web Dev", total: 40, present: 38 },
+        { subject: "Database", total: 38, present: 36 },
+        { subject: "Maths", total: 30, present: 29 },
+        { subject: "English", total: 25, present: 25 }
+    ],
+    result: 9.8,
+    feePaid: true
 };
 
 // Load state from local storage or use default
@@ -18,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProfile();
     loadAttendance();
     loadResult();
+    updateFeeStatus();
     updateMiniProfile();
 
     // Form Submit Handler
@@ -54,9 +61,13 @@ function switchTab(tabId) {
 
     // Activate nav link (finding by onclick attribute for simplicity)
     const navItems = document.querySelectorAll('.nav-links li');
+    // Map simplified index to IDs (assuming order in HTML)
+    // 0: Profile, 1: Attendance, 2: Results, 3: Timetable, 4: Fees
     if (tabId === 'profile') navItems[0].classList.add('active');
     if (tabId === 'attendance') navItems[1].classList.add('active');
     if (tabId === 'results') navItems[2].classList.add('active');
+    if (tabId === 'timetable') navItems[3].classList.add('active');
+    if (tabId === 'fees') navItems[4].classList.add('active');
 
     // Close sidebar on mobile
     if (window.innerWidth < 768) {
@@ -66,6 +77,45 @@ function switchTab(tabId) {
 
 function toggleSidebar() {
     document.querySelector('.sidebar').classList.toggle('open');
+}
+
+// --- Fees Logic ---
+function payFees() {
+    if (studentState.feePaid) return;
+
+    const confirmPay = confirm("Proceed to pay ₹ 45,000?");
+    if (confirmPay) {
+        studentState.feePaid = true;
+        saveData();
+        updateFeeStatus();
+        alert("Payment Successful! Recepit generated.");
+    }
+}
+
+function updateFeeStatus() {
+    const box = document.getElementById('feeStatusBox');
+    const text = document.getElementById('feeStatusText');
+    const paidAmt = document.getElementById('feePaid');
+    const balAmt = document.getElementById('feeBalance');
+    const icon = box.querySelector('i');
+
+    if (studentState.feePaid) {
+        box.classList.remove('box-pending');
+        box.classList.add('box-paid');
+        text.textContent = "Fees Paid";
+        icon.className = "fa-solid fa-circle-check";
+
+        paidAmt.textContent = "₹ 45,000";
+        balAmt.textContent = "₹ 0";
+    } else {
+        box.classList.remove('box-paid');
+        box.classList.add('box-pending');
+        text.textContent = "Pending";
+        icon.className = "fa-solid fa-clock";
+
+        paidAmt.textContent = "₹ 0";
+        balAmt.textContent = "₹ 45,000";
+    }
 }
 
 // --- Data Management ---
@@ -104,37 +154,47 @@ function updateMiniProfile() {
 }
 
 // --- Attendance Logic ---
-function saveAttendance() {
-    const val = parseInt(document.getElementById('attendanceInput').value);
-    if (isNaN(val) || val < 0 || val > 100) {
-        alert("Please enter a valid percentage (0-100)");
-        return;
-    }
-    studentState.attendance = val;
-    saveData();
-    loadAttendance();
-}
-
 function loadAttendance() {
-    const val = studentState.attendance;
+    const subjects = studentState.subjectAttendance || [];
+    const tableBody = document.getElementById('attendanceTableBody');
+    tableBody.innerHTML = "";
+
+    let totalLectures = 0;
+    let totalPresent = 0;
+
+    subjects.forEach(sub => {
+        const percent = Math.round((sub.present / sub.total) * 100);
+        totalLectures += sub.total;
+        totalPresent += sub.present;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${sub.subject}</td>
+            <td>${sub.total}</td>
+            <td>${sub.present}</td>
+            <td><strong>${percent}%</strong></td>
+        `;
+        tableBody.appendChild(row);
+    });
+
+    // Overall Calculation
+    const overallPercent = totalLectures === 0 ? 0 : Math.round((totalPresent / totalLectures) * 100);
+
+    // Update Chart
+    document.getElementById('attendanceVal').textContent = overallPercent + "%";
     const circle = document.getElementById('attendanceCircle');
     const msg = document.getElementById('attendanceMsg');
 
-    document.getElementById('attendanceVal').textContent = val + "%";
-
-    // Update chart (conic gradient)
-    // Note: Conic gradient syntax: from 0deg, color percentage, gray percentage
     let color = getComputedStyle(document.documentElement).getPropertyValue('--highlight-mint');
 
-    // Check 75% Rule
-    if (val < 75) {
+    if (overallPercent < 75) {
         color = getComputedStyle(document.documentElement).getPropertyValue('--alert-peach');
-        msg.textContent = "🚨 Low Attendance! You need 75% to appear for exams.";
-        circle.style.background = `conic-gradient(${color} ${val}%, #f0f0f0 0%)`;
+        msg.textContent = "🚨 Low Attendance! (< 75%)";
+        circle.style.background = `conic-gradient(${color} ${overallPercent}%, #f0f0f0 0%)`;
         circle.classList.add('danger-zone');
     } else {
-        msg.textContent = "✅ You are eligible for exams.";
-        circle.style.background = `conic-gradient(${color} ${val}%, #f0f0f0 0%)`;
+        msg.textContent = "✅ You found the safe zone.";
+        circle.style.background = `conic-gradient(${color} ${overallPercent}%, #f0f0f0 0%)`;
         circle.classList.remove('danger-zone');
     }
 }

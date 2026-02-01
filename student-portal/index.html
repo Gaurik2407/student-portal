@@ -40,7 +40,22 @@
                 <li onclick="switchTab('results')">
                     <i class="fa-solid fa-square-poll-vertical"></i> <span>Results</span>
                 </li>
+                <li onclick="switchTab('timetable')">
+                    <i class="fa-solid fa-table-list"></i> <span>Timetable</span>
+                </li>
+                <li onclick="switchTab('fees')">
+                    <i class="fa-solid fa-money-check-dollar"></i> <span>Fees</span>
+                </li>
             </ul>
+
+            <div class="sidebar-actions">
+                <button class="icon-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="icon-btn danger" onclick="resetData()" title="Reset to Demo Data">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
 
             <div class="user-mini-profile">
                 <div class="mini-avatar"><i class="fa-solid fa-user"></i></div>
@@ -183,18 +198,30 @@
                 </header>
 
                 <div class="card attendance-card">
-                    <div class="input-group">
-                        <label>Update Attendance (%)</label>
-                        <input type="number" id="attendanceInput" placeholder="Enter percentage (0-100)" min="0"
-                            max="100">
-                        <button onclick="saveAttendance()" class="secondary-btn">Update</button>
+                    <div class="attendance-top-section">
+                        <div class="attendance-display">
+                            <div class="circle-chart" id="attendanceCircle">
+                                <span id="attendanceVal">0%</span>
+                            </div>
+                            <p id="attendanceMsg">Calculating...</p>
+                        </div>
                     </div>
 
-                    <div class="attendance-display">
-                        <div class="circle-chart" id="attendanceCircle">
-                            <span id="attendanceVal">0%</span>
-                        </div>
-                        <p id="attendanceMsg">Please update your attendance.</p>
+                    <div class="subject-attendance-list">
+                        <h3>Subject Breakdown</h3>
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Total</th>
+                                    <th>Present</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -217,6 +244,89 @@
                         <h3>Current Grade</h3>
                         <div class="grade-badge" id="gradeBadge">-</div>
                         <p id="resultVal">No academic data yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: TIMETABLE -->
+            <section id="timetable" class="tab-content">
+                <header class="section-header">
+                    <h1>Exam Timetable</h1>
+                    <p>Upcoming Semester Exams</p>
+                </header>
+
+                <div class="card">
+                    <div class="timetable-container">
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Time</th>
+                                    <th>Code</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10 Oct 2026</td>
+                                    <td>Advanced JavaScript</td>
+                                    <td>10:00 AM - 1:00 PM</td>
+                                    <td>CS-301</td>
+                                </tr>
+                                <tr>
+                                    <td>12 Oct 2026</td>
+                                    <td>Web Architecture</td>
+                                    <td>10:00 AM - 1:00 PM</td>
+                                    <td>CS-302</td>
+                                </tr>
+                                <tr>
+                                    <td>15 Oct 2026</td>
+                                    <td>Database Systems</td>
+                                    <td>10:00 AM - 1:00 PM</td>
+                                    <td>CS-303</td>
+                                </tr>
+                                <tr>
+                                    <td>18 Oct 2026</td>
+                                    <td>UI/UX Design</td>
+                                    <td>02:00 PM - 5:00 PM</td>
+                                    <td>CS-304</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: FEES -->
+            <section id="fees" class="tab-content">
+                <header class="section-header">
+                    <h1>Fee Status</h1>
+                    <p>Track your tuition payments</p>
+                </header>
+
+                <div class="card fee-card">
+                    <div class="fee-status box-pending" id="feeStatusBox">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="feeStatusText">Pending</span>
+                    </div>
+
+                    <div class="fee-details">
+                        <div class="detail-row">
+                            <span>Total Fees</span>
+                            <strong>₹ 45,000</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Paid</span>
+                            <strong id="feePaid">₹ 0</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Balance</span>
+                            <strong id="feeBalance">₹ 45,000</strong>
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <button class="primary-btn" onclick="payFees()">Pay Fees Now</button>
                     </div>
                 </div>
             </section>
